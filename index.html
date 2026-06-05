@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Zen Flow Yoga Studio &mdash; Yoga Classes for All Levels | Newport Beach, CA</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="author" content="Zen Flow Yoga Studio">
+    <meta name="keywords" content="yoga, Newport Beach yoga, vinyasa, hot yoga, beginners yoga, yoga classes">
+    <meta name="description" content="Zen Flow Yoga Studio in Newport Beach, CA. All levels welcome, experienced instructors, first class free. Vinyasa, Hatha, Hot Yoga, Yin &amp; Restorative, Power Yoga, Beginners.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="aos/aos.css">
+    <link href="css/date-time-picker-component.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+    <!-- script
+    ================================================== -->
+    <script src="js/modernizr.js"></script>
+  </head>
+  <body>
+
+    <!-- Video Popup -->
+    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+              <svg class="bi" width="40" height="40"><use xlink:href="#close-sharp"></use></svg>
+            </button>
+            <div class="ratio ratio-16x9">
+              <iframe class="embed-responsive-item" id="video"  allowscriptaccess="always" allow="autoplay"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"> 
+      <symbol xmlns="http://www.w3.org/2000/svg" id="youtube" viewBox="0 0 24 24">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+          <path d="M0 0h24v24H0z"/>
+          <path fill="currentColor" d="M6 4v16a1 1 0 0 0 1.524.852l13-8a1 1 0 0 0 0-1.704l-13-8A1 1 0 0 0 6 4z"/>
+        </g>
+      </symbol>   
+      <symbol xmlns="http://www.w3.org/2000/svg" id="facebook" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="skype" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M13.005 18.423a2 2 0 0 1 1.237.207a3.25 3.25 0 0 0 4.389-4.389a2 2 0 0 1-.207-1.237a6.5 6.5 0 0 0-7.427-7.427A2 2 0 0 1 9.76 5.37a3.25 3.25 0 0 0-4.389 4.39a2 2 0 0 1 .207 1.237a6.5 6.5 0 0 0 7.427 7.427ZM12.001 20.5a8.5 8.5 0 0 1-8.4-9.81a5.25 5.25 0 0 1 7.09-7.09a8.5 8.5 0 0 1 9.71 9.71a5.25 5.25 0 0 1-7.09 7.09c-.427.066-.865.1-1.31.1Zm.053-3.5C9.252 17 8 15.62 8 14.586c0-.532.39-.902.928-.902c1.2 0 .887 1.725 3.125 1.725c1.143 0 1.776-.624 1.776-1.261c0-.384-.188-.808-.943-.995l-2.49-.624c-2.006-.504-2.37-1.592-2.37-2.612C8.027 7.797 10.019 7 11.89 7c1.72 0 3.755.956 3.755 2.228c0 .545-.479.863-1.011.863c-1.023 0-.835-1.418-2.9-1.418c-1.023 0-1.596.462-1.596 1.126c0 .663.803.876 1.502 1.035l1.836.409C15.49 11.695 16 12.876 16 13.989C16 15.713 14.675 17 12.015 17h.038Z"/>
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="instagram" viewBox="0 0 256 256">
+        <path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48Zm0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32Zm48-136H80a56.06 56.06 0 0 0-56 56v96a56.06 56.06 0 0 0 56 56h96a56.06 56.06 0 0 0 56-56V80a56.06 56.06 0 0 0-56-56Zm40 152a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40V80a40 40 0 0 1 40-40h96a40 40 0 0 1 40 40ZM192 76a12 12 0 1 1-12-12a12 12 0 0 1 12 12Z" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="twitter" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M22.46 6c-.77.35-1.6.58-2.46.69c.88-.53 1.56-1.37 1.88-2.38c-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29c0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15c0 1.49.75 2.81 1.91 3.56c-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07a4.28 4.28 0 0 0 4 2.98a8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21C16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56c.84-.6 1.56-1.36 2.14-2.23Z"/>
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="navbar-icon" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M4 7h3m13 0h-9m9 10h-3M4 17h9m-9-5h16"/>
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="arrow-left" viewBox="0 0 16 16">
+        <path fill="currentColor" fill-rule="evenodd" d="M10.159 10.72a.75.75 0 1 0 1.06 1.06l3.25-3.25L15 8l-.53-.53l-3.25-3.25a.75.75 0 0 0-1.061 1.06l1.97 1.97H1.75a.75.75 0 1 0 0 1.5h10.379l-1.97 1.97Z" clip-rule="evenodd"/>
+      </symbol>
+    </svg>
+
+    <header id="header" class="site-header bg-light fixed-top">
+      <nav id="header-nav" class="navbar navbar-expand-lg py-3">
+        <div class="container-lg">
+          <a class="navbar-brand" href="index.html">
+            <span style="font-size:22px;font-weight:800;color:#0e7490;">Zen Flow</span> <span style="font-weight:600;">Yoga</span>
+          </a>
+          <button class="navbar-toggler d-flex d-lg-none order-3 p-2 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#bdNavbar" aria-controls="bdNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <svg class="navbar-icon">
+              <use xlink:href="#navbar-icon"></use>
+            </svg>
+          </button>
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="bdNavbar" aria-labelledby="bdNavbarOffcanvasLabel">
+            <div class="offcanvas-header px-4 pb-0">
+              <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas" aria-label="Close" data-bs-target="#bdNavbar"></button>
+            </div>
+            <div class="offcanvas-body" data-aos="fade-down" data-aos-duration="2000">
+              <ul id="navbar" class="navbar-nav justify-content-lg-end align-items-center flex-grow-1">
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#intro">Home</a>
+                </li>
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#about">About Us</a>
+                </li>
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#yoga-class">Classes</a>
+                </li>
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#our-team">Instructors</a>
+                </li>
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#price">Pricing</a>
+                </li>
+                <li class="nav-item pe-4">
+                  <a class="nav-link text-dark" href="#testimonials">Reviews</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link fw-bold text-dark" href="tel:9495550138">Call (949) 555-0138</a>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section id="intro" class="padding-large position-relative overflow-hidden" style="background-image: url(images/banner-item1.jpg); background-repeat: no-repeat; background-position: center; width: 100%; height: 1109px;">
+      <div class="container-lg">
+        <div class="row justify-content-lg-between justify-content-between">
+          
+          <div class="col-lg-6 col-md-12 d-flex align-items-center">
+            <div class="banner-content pb-5">
+              <h1 class="banner-title mb-4 text-fading">Find Your Flow in <span class="text-primary">Newport Beach</span></h1>
+              <p>&#9733;&#9733;&#9733;&#9733;&#9733; 5.0 from 250+ students. All levels welcome &mdash; from first-timers to seasoned yogis. Experienced instructors, a calm welcoming space, and your first class is always free.</p>
+
+              <a href="tel:9495550138" class="btn btn-outline-primary btn-small text-uppercase mt-3 btn-pill">Claim Your Free Class</a>
+
+            </div>  
+          </div>
+
+          <div class="col-lg-3 col-md-12">
+            <div class="feature-area">
+              <div class="swiper featured-swiper">
+                <div class="swiper-wrapper">
+
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item1.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>All Levels Welcome</h3>
+                      <p>Brand new or experienced, every class is designed so you can move at your own pace and feel right at home.</p>
+                    </div>
+                  </div>                
+              
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item2.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>Experienced Instructors</h3>
+                      <p>Our certified teachers offer hands-on guidance and thoughtful adjustments to keep every practice safe and rewarding.</p>
+                    </div>
+                  </div>
+              
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item3.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>First Class Free</h3>
+                      <p>Try us with zero commitment. Your very first class is on the house &mdash; just show up and breathe.</p>
+                    </div>
+                  </div>
+              
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item4.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>Build Strength</h3>
+                      <p>From gentle Yin to dynamic Power Yoga, grow your strength, balance, and flexibility one breath at a time.</p>
+                    </div>
+                  </div>
+              
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item5.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>Reduce Stress</h3>
+                      <p>Step off the busy streets of Newport Beach and into a calm, restorative space made for mindful movement.</p>
+                    </div>
+                  </div>
+              
+                  <div class="swiper-slide">
+                    <div class="image-holder">
+                      <img src="images/featured-item6.jpg" alt="benifits of yoga" class="img-fluid border-rounded-top">
+                    </div>
+                    <div class="feat-content bg-light text-center p-5 border-rounded-bottom">
+                      <h3>Flexible Schedule</h3>
+                      <p>Open early to late, 7 days a week. Drop in before work or unwind in the evening &mdash; there is always a class for you.</p>
+                    </div>
+                  </div>
+
+                </div>    
+                  <div class="swiper-pagination"></div>
+              </div>
+            </div>
+            <!-- feature-area -->
+          </div>
+
+        </div>
+      </div>
+    </section>   
+
+    <section id="about" class="overflow-hidden">
+      <div class="container-lg">
+        <div class="row align-items-center">
+
+          <div class="col-lg-6">
+            <div class="image-holder" data-aos="zoom-in">
+              <img src="images/single-image.jpg" alt="yoga">
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="about-us-content" data-aos="fade-left" data-aos-duration="2000">
+              <h2 class="display-4 text-secondary">About Zen Flow</h2>
+              <q class="pb-3">A welcoming studio for all levels, right in the heart of Newport Beach.</q>
+              <p>Zen Flow Yoga Studio is a warm, inclusive space where beginners and lifelong practitioners flow side by side. Our experienced, certified instructors meet you exactly where you are &mdash; offering modifications, encouragement, and plenty of good energy. Rated 5.0 stars by 250+ students, we would love for you to join us. Your first class is always free.</p>
+              <a href="tel:9495550138" class="btn btn-outline-primary btn-small text-uppercase mt-3 btn-pill">Claim Your Free Class</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="yoga-class" class="padding-large overflow-hidden">
+      <div class="container">
+        <div class="row">
+
+          <div class="display-header mb-5">
+            <h2 class="display-5 fw-bold text-secondary">Our Classes</h2>
+            <p>Six styles for every body and every goal &mdash; first class free.</p>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-duration="3000">
+
+            <div class="card box-hover mb-4 image-hover-effect small-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item1.jpg" alt="Vinyasa Flow class">
+                <figcaption class="caption text-center">
+                  <p>Smooth, breath-linked sequences that build heat, strength, and focus.</p>
+                </figcaption>
+                <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                  <span>Book Now</span>
+                  <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                    <use xlink:href="#arrow-left"></use>
+                  </svg>
+                </a>
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title text-center"><a href="tel:9495550138">Vinyasa Flow</a></h3>
+              </div>
+            </div>
+
+            <div class="card box-hover image-hover-effect large-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item2.jpg" alt="Hatha class">
+                <figcaption class="caption text-center">
+                  <p>A slower, alignment-focused practice perfect for grounding and clarity.</p>
+                </figcaption>
+                <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                  <span>Book Now</span>
+                  <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                    <use xlink:href="#arrow-left"></use>
+                  </svg>
+                </a>
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title text-center"><a href="tel:9495550138">Hatha</a></h3>
+              </div>
+            </div>  
+
+          </div>
+  
+          <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-down" data-aos-duration="3000">
+
+            <div class="card box-hover image-hover-effect large-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item3.jpg" alt="Hot Yoga class">
+                <figcaption class="caption text-center">
+                  <p>An energizing flow in a heated room to detoxify, sweat, and deepen every pose.</p>
+                </figcaption>
+                <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                  <span>Book Now</span>
+                  <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                    <use xlink:href="#arrow-left"></use>
+                  </svg>
+                </a>
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title text-center"><a href="tel:9495550138">Hot Yoga</a></h3>
+              </div>
+            </div> 
+
+            <div class="card box-hover mb-4 image-hover-effect small-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item4.jpg" alt="Yin and Restorative class">
+                <figcaption class="caption text-center">
+                  <p>Gentle, deeply held poses with props to release tension and fully restore.</p>
+                </figcaption>
+                <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                  <span>Book Now</span>
+                  <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                    <use xlink:href="#arrow-left"></use>
+                  </svg>
+                </a>
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title text-center"><a href="tel:9495550138">Yin &amp; Restorative</a></h3>
+              </div>
+            </div>
+
+          </div>
+  
+          <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-duration="3000">
+
+            <div class="card box-hover mb-4 image-hover-effect small-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item5.jpg" alt="Power Yoga class">
+                  <figcaption class="caption text-center">
+                    <p>A vigorous, strength-building flow to boost stamina, tone, and confidence.</p>
+                  </figcaption>
+                  <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                    <span>Book Now</span>
+                    <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                      <use xlink:href="#arrow-left"></use>
+                    </svg>
+                  </a>
+                </figure>
+                <div class="card-body">
+                  <h3 class="card-title text-center"><a href="tel:9495550138">Power Yoga</a></h3>
+                </div>
+            </div>
+
+            <div class="card box-hover image-hover-effect large-box rounded-4">
+              <figure class="bg-black mb-0">
+                <img src="images/yoga-item6.jpg" alt="Beginners class">
+                <figcaption class="caption text-center">
+                  <p>A friendly intro to the fundamentals &mdash; no experience needed, all welcome.</p>
+                </figcaption>
+                <a href="tel:9495550138" class="svg-icon p-2 text-center">
+                  <span>Book Now</span>
+                  <svg class="arrow-left text-primary-500" width="25" height="20" aria-hidden="true">
+                    <use xlink:href="#arrow-left"></use>
+                  </svg>
+                </a>
+              </figure>
+              <div class="card-body">
+                <h3 class="card-title text-center"><a href="tel:9495550138">Beginners</a></h3>
+              </div>
+            </div> 
+
+          </div>
+
+        </div>
+      </div>
+    </section>    
+    
+    <section id="video-player" class="padding-large overflow-hidden">
+      <div class="container-fluid g-0">
+        <div class="image-holder position-relative"> 
+          <img src="images/video-item.jpg" alt="video" class="img-fluid">
+          <a type="button" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/W_tIumKa8VY" data-bs-target="#videoModal" class="play-btn position-absolute d-flex justify-content-center align-items-center bg-light">
+            <svg class="youtube">
+              <use xlink:href="#youtube"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="our-team" class="padding-large" data-aos="zoom-in-up" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+      <div class="container">
+        <div class="row">  
+
+          <div class="display-header mb-5">
+            <h2 class="display-5 fw-bold text-secondary">Our Instructors</h2>
+            <p>Certified, experienced, and here to guide every level.</p>
+          </div>
+
+          <div class="team-content">
+
+            <div class="swiper team-swiper swiper-initialized swiper-horizontal swiper-backface-hidden">
+
+              <div class="swiper-wrapper pb-5">
+
+                <div class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 3" style="width: 643px; margin-right: 10px;">
+                  <div class="team-member box-hover">
+                    <div class="image-holder">
+                      <img src="images/team-item1.jpg" alt="team member" class="border-rounded-top img-fluid">
+                    </div>
+                    <div class="member-info box-body-hover text-center border-rounded-bottom pt-4">
+                      <h3 class="fs-4">Maya R.</h3>
+                      <span class="fs-6">Senior Instructor &middot; Vinyasa &amp; Power</span>
+                      <ul class="social-links list-unstyled d-flex justify-content-center">
+                        <li>
+                          <a href="#">                          
+                            <svg class="facebook text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#facebook"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="twitter text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#twitter"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="instagram text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#instagram"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="youtube text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#youtube"></use>
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>  
+
+                <div class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 3" style="width: 643px; margin-right: 10px;">
+                  <div class="team-member box-hover">
+                    <div class="image-holder">
+                      <img src="images/team-item2.jpg" alt="team member" class="border-rounded-top img-fluid">
+                    </div>
+                    <div class="member-info box-body-hover text-center border-rounded-bottom pt-4">
+                      <h3 class="fs-4">David K.</h3>
+                      <span class="fs-6">Instructor &middot; Hatha &amp; Hot Yoga</span>
+                      <ul class="social-links list-unstyled d-flex justify-content-center">
+                        <li>
+                          <a href="#">                          
+                            <svg class="facebook text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#facebook"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="twitter text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#twitter"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="instagram text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#instagram"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="youtube text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#youtube"></use>
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 3" style="width: 643px; margin-right: 10px;">
+                  <div class="team-member box-hover">
+                    <div class="image-holder">
+                      <img src="images/team-item3.jpg" alt="team member" class="border-rounded-top img-fluid">
+                    </div>
+                    <div class="member-info box-body-hover text-center border-rounded-bottom pt-4">
+                      <h3 class="fs-4">Sofia M.</h3>
+                      <span class="fs-6">Instructor &middot; Yin &amp; Restorative</span>
+                      <ul class="social-links list-unstyled d-flex justify-content-center">
+                        <li>
+                          <a href="#">                          
+                            <svg class="facebook text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#facebook"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="twitter text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#twitter"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="instagram text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#instagram"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="youtube text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#youtube"></use>
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 3" style="width: 643px; margin-right: 10px;">
+                  <div class="team-member box-hover">
+                    <div class="image-holder">
+                      <img src="images/team-item4.jpg" alt="team member" class="border-rounded-top img-fluid">
+                    </div>
+                    <div class="member-info box-body-hover text-center border-rounded-bottom pt-4">
+                      <h3 class="fs-4">Aaron T.</h3>
+                      <span class="fs-6">Instructor &middot; Beginners &amp; Vinyasa</span>
+                      <ul class="social-links list-unstyled d-flex justify-content-center">
+                        <li>
+                          <a href="#">                          
+                            <svg class="facebook text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#facebook"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="twitter text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#twitter"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="instagram text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#instagram"></use>
+                            </svg>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">                          
+                            <svg class="youtube text-primary-500" width="25" height="20" aria-hidden="true">
+                              <use xlink:href="#youtube"></use>
+                            </svg>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+          <!-- team-content -->
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" data-aos="zoom-in" data-aos-duration="3000">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+              <div class="newsletter-content text-center">
+                <div class="subscribe-header content-light mb-5">
+                  <h3 class="display-3">Your First Class Is <span class="text-primary">Free.</span></h3>
+                  <span>Call us to reserve your mat &mdash; all levels welcome.</span>
+                </div>
+                <a href="tel:9495550138" class="btn btn-secondary btn-pill text-uppercase px-5 py-3">Claim Your Free Class &middot; (949) 555-0138</a>
+                <div class="light pt-5">
+                  <p class="mb-1">1200 Newport Center Dr, Newport Beach, CA 92660</p>
+                  <p class="mb-1">Mon&ndash;Fri 6:00am&ndash;9:00pm &middot; Sat&ndash;Sun 7:00am&ndash;5:00pm</p>
+                  <p class="mb-0"><a href="mailto:hello@zenflowyoga.com" class="light text-decoration-underline">hello@zenflowyoga.com</a></p>
+                </div>
+              </div>
+              <!-- free-class-cta -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="padding-large">
+      <div class="container">
+        <div class="row align-items-center">
+
+          <div class="col-lg-4 col-md-6" data-aos="zoom-in-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+            <div class="card mb-4 text-center padding-medium border-rounded-20">
+              <div class="card-header bg-transparent border-0">
+                <h4 class="fs-5">Drop-In</h4>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title pricing-card-title">$25<small>/class</small></h3>
+                <ul class="price-list list-unstyled py-5">
+                  <li class="pb-2">Single class, any style</li>
+                  <li class="pb-2">No commitment</li>
+                  <li class="pb-2">First class always free</li>
+                </ul>
+                <a href="tel:9495550138" class="btn btn-medium btn-outline-primary btn-pill text-uppercase">Claim Free Class</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+            <div class="card mb-4 text-center padding-large bg-gray-100 border-rounded-20">
+              <div class="card-header bg-transparent border-0">
+                <h4 class="fs-5">Unlimited Monthly</h4>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title pricing-card-title">$149<small>/month</small></h3>
+                <ul class="price-list list-unstyled py-5">
+                  <li class="pb-2">Unlimited classes, all styles</li>
+                  <li class="pb-2">Best value for regulars</li>
+                  <li class="pb-2">Cancel anytime</li>
+                </ul>
+                <a href="tel:9495550138" class="btn btn-medium btn-primary btn-pill text-uppercase">Claim Free Class</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="zoom-in-right" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+            <div class="card mb-4 text-center padding-medium border-rounded-20">
+              <div class="card-header bg-transparent border-0">
+                <h4 class="fs-5">10-Class Pack</h4>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title pricing-card-title">$200<small class="text-muted fw-light">/10 classes</small></h3>
+                <ul class="price-list list-unstyled py-5">
+                  <li class="pb-2">10 classes, just $20 each</li>
+                  <li class="pb-2">Use any style, any time</li>
+                  <li class="pb-2">Never expires</li>
+                </ul>
+                <a href="tel:9495550138" class="btn btn-medium btn-outline-primary btn-pill text-uppercase">Claim Free Class</a>
+              </div>
+            </div>
+          </div>
+          
+        </div>  
+      </div>    
+    </section>
+
+    <section id="latest-blog" class="padding-large pt-0">
+      <div class="container-lg">
+        <div class="row">
+          <div class="display-header">
+            <h2 class="display-5 text-secondary">New to Zen Flow?</h2>
+          </div>
+          <div class="post-grid d-flex flex-wrap mt-4">
+
+            <div class="col-lg-6 col-md-6 col-sm-12 mb-5" data-aos="zoom-in-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+              <div class="card-item d-flex flex-wrap align-items-center">
+
+                <div class="col-lg-6 col-md-12">
+                  <div class="card-image pe-3">
+                    <img src="images/post-item1.jpg" alt="" class="img-fluid border-rounded-20">
+                  </div>
+                </div>
+
+                <div class="col-lg-5 col-md-12">
+                  <div class="card-body p-3 mt-2">
+                    <h3 class="card-title fs-3 text-capitalize fw-semibold mb-3">
+                      <a href="tel:9495550138">Your First Class Is Free</a>
+                    </h3>
+                    <p>Never tried yoga? Perfect. Come as you are &mdash; we provide mats and props, and our instructors guide you every step. Just bring comfy clothes and water. <a href="tel:9495550138" class="text-decoration-underline"><em>Call to reserve</em></a></p>
+                    <div class="meta-date border-top pt-2">All levels welcome</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 mb-5" data-aos="zoom-in-right" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+              <div class="card-item d-flex flex-wrap align-items-center">
+
+                <div class="col-lg-6 col-md-12">
+                  <div class="card-image">
+                    <img src="images/post-item2.jpg" alt="" class="img-fluid border-rounded-20">
+                  </div>
+                </div>
+
+                <div class="col-lg-5 col-md-12">
+                  <div class="card-body p-3 mt-2">
+                    <h3 class="card-title fs-3 text-capitalize fw-semibold mb-3">
+                      <a href="tel:9495550138">Open 7 Days a Week</a>
+                    </h3>
+                    <p>Find a class that fits your day. We are open Mon&ndash;Fri 6:00am&ndash;9:00pm and Sat&ndash;Sun 7:00am&ndash;5:00pm at 1200 Newport Center Dr, Newport Beach. <a href="tel:9495550138" class="text-decoration-underline"><em>Call us</em></a></p>
+                    <div class="meta-date border-top pt-2">Newport Beach, CA</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <a href="tel:9495550138" class="btn btn-medium btn-outline-primary btn-pill text-uppercase mx-auto mt-4">Claim Your Free Class</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="position-relative bg-gray-100 padding-xlarge" data-aos="zoom-in-right" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+      <div class="container">
+        <div class="row">
+          <div class="review-content position-relative">
+            <div class="swiper testimonial-swiper">
+              <div class="swiper-wrapper">     
+                
+                <div class="swiper-slide text-center d-flex justify-content-lg-center">
+                  <div class="review-item col-lg-10 col-md-12">
+                    <div class="image-holder">
+                      <img src="images/review-item1.jpg" alt="reviewer" class="border-circle">
+                    </div>
+                    <blockquote class="fs-2 mt-4">&ldquo;I walked in a total beginner and felt welcome from the first minute. The instructors are patient and encouraging &mdash; and my first class was free. Zen Flow is my happy place now.&rdquo;</blockquote>
+                    <div class="author-detail">
+                      <div class="name text-secondary pt-2">&#9733;&#9733;&#9733;&#9733;&#9733; Jessica L., Newport Beach</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swiper-slide text-center d-flex justify-content-lg-center">
+                  <div class="review-item col-lg-10 col-md-12">
+                    <div class="image-holder">
+                      <img src="images/review-item2.jpg" alt="reviewer" class="border-circle">
+                    </div>
+                    <blockquote class="fs-2 mt-4">&ldquo;Best studio in Orange County. The Hot Yoga class is incredible and the space is so calm and clean. Friendly staff, great schedule, and fair pricing. Highly recommend.&rdquo;</blockquote>
+                    <div class="author-detail">
+                      <div class="name text-secondary pt-2">&#9733;&#9733;&#9733;&#9733;&#9733; Michael T., Irvine</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swiper-slide text-center d-flex justify-content-lg-center">
+                  <div class="review-item col-lg-10 col-md-12">
+                    <div class="image-holder">
+                      <img src="images/review-item1.jpg" alt="reviewer" class="border-circle">
+                    </div>
+                    <blockquote class="fs-2 mt-4">&ldquo;I have tried a lot of studios and Zen Flow is by far the most welcoming. Whether I want a gentle Yin night or a tough Power class, there is always something for me. Five stars.&rdquo;</blockquote>
+                    <div class="author-detail">
+                      <div class="name text-secondary pt-2">&#9733;&#9733;&#9733;&#9733;&#9733; Priya S., Costa Mesa</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </section>
+
+
+<!-- ===== iMessage AI Demo (injected) ===== -->
+<section id="ai-demo" style="background:linear-gradient(180deg,#f8fafc,#eef2f7);padding:72px 16px;font-family:'Inter','Segoe UI',system-ui,sans-serif;">
+  <style>
+  #ai-demo *{box-sizing:border-box}
+  #ai-demo .wrap{max-width:560px;margin:0 auto;text-align:center}
+  #ai-demo .eyebrow{display:inline-block;border-radius:9999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.4px;background:rgba(14,116,144,.12);color:#0e7490}
+  #ai-demo h2{font-size:30px;line-height:1.15;font-weight:800;color:#0f172a;margin:16px 0 8px;letter-spacing:-.02em}
+  #ai-demo .lede{font-size:16px;line-height:1.7;color:#475569;margin:0 0 28px}
+  .imsg{--imsg-bg:#0e0e13;width:100%;max-width:380px;margin:0 auto;border-radius:2.3rem;border:1px solid rgba(255,255,255,.1);background:#000;padding:8px;box-shadow:0 30px 60px -20px rgba(15,23,42,.45)}
+  .imsg-statusbar{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 0;font-size:12px;font-weight:600;color:#fff}
+  .imsg-header{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .imsg-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:linear-gradient(135deg,#0e7490,#f59e0b)}
+  .imsg-name{font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:4px}
+  .imsg-sub{font-size:10px;color:#8e8e93}
+  .imsg-body{position:relative;height:430px;overflow-y:auto;padding:16px 14px 22px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(#16161c,#0c0c10);scroll-behavior:smooth;text-align:left}
+  .imsg-body::-webkit-scrollbar{width:0}
+  .imsg .ts{align-self:center;margin:10px 0 6px;font-size:11px;color:#8a8a90}
+  .imsg .ts b{color:#c7c7cc;font-weight:600}
+  .imsg .row{display:flex;margin-top:3px;animation:imsgpop .28s ease both}
+  .imsg .row.me{justify-content:flex-end}
+  .imsg .row.ai{justify-content:flex-start}
+  @keyframes imsgpop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+  .imsg .bubble{position:relative;z-index:0;max-width:76%;padding:8px 13px;font-size:14.5px;line-height:1.34;word-wrap:break-word;color:#fff}
+  .imsg .bubble.ai{background:#262629;color:#e9e9eb;border-radius:18px;border-bottom-left-radius:6px}
+  .imsg .bubble.me{background:#0a84ff;color:#fff;border-radius:18px;border-bottom-right-radius:6px}
+  .imsg .bubble.ai::before{content:"";position:absolute;z-index:0;bottom:0;left:-7px;height:19px;width:18px;background:#262629;border-bottom-right-radius:16px}
+  .imsg .bubble.ai::after{content:"";position:absolute;z-index:1;bottom:0;left:-12px;height:19px;width:12px;background:var(--imsg-bg);border-bottom-right-radius:11px}
+  .imsg .bubble.me::before{content:"";position:absolute;z-index:0;bottom:0;right:-7px;height:19px;width:18px;background:#0a84ff;border-bottom-left-radius:16px}
+  .imsg .bubble.me::after{content:"";position:absolute;z-index:1;bottom:0;right:-12px;height:19px;width:12px;background:var(--imsg-bg);border-bottom-left-radius:11px}
+  .imsg .delivered{align-self:flex-end;margin:3px 4px 0;font-size:10.5px;color:#8a8a90}
+  .imsg .typing{display:inline-flex;gap:4px;align-items:center;padding:11px 14px}
+  .imsg .typing span{width:7px;height:7px;border-radius:50%;background:#9aa0a6;animation:imsgtype 1.3s infinite}
+  .imsg .typing span:nth-child(2){animation-delay:.18s}
+  .imsg .typing span:nth-child(3){animation-delay:.36s}
+  @keyframes imsgtype{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  #ai-demo .caption{margin-top:18px;font-size:14px;color:#64748b}
+  </style>
+  <div class="wrap">
+    <span class="eyebrow">&#129302; AI-POWERED</span>
+    <h2>Never Miss a New Student</h2>
+    <p class="lede">New students reach out after work, when the desk is empty. Our 24/7 AI assistant books their first class, answers questions, and texts confirmation — so every lead shows up.</p>
+    <div class="imsg">
+      <div class="imsg-statusbar"><span>6:48 PM</span><span>5G &#9679; &#9737;</span></div>
+      <div class="imsg-header">
+        <div class="imsg-avatar">&#129496;</div>
+        <div class="imsg-name">Zen Flow Yoga Studio</div>
+        <div class="imsg-sub">AI Assistant · classes booked 24/7</div>
+      </div>
+      <div class="imsg-body"></div>
+      <script type="application/json" class="chat-data">[{"from": "me", "text": "Hi! I'm new to yoga — do you have beginner classes? And is the first class really free? 🧘", "time": "6:48 PM"}, {"from": "ai", "text": "Welcome! Yes, we have a <b>Beginners Vinyasa</b> on Mon/Wed 6 PM and Sat 9 AM — and your <b>first class is free</b>. Want me to reserve a mat?"}, {"from": "me", "text": "Saturday 9 AM please. What should I bring?"}, {"from": "ai", "text": "Just comfy clothes and water — we provide mats &amp; props 💧 Can I get your name and number to hold your spot?"}, {"from": "me", "text": "Hannah, 949-555-0171"}, {"from": "ai", "text": "You're all set, Hannah! ✅ Saturday 9 AM Beginners class (free). Confirmation texted — see you on the mat! 🙏"}]</script>
+    </div>
+    <p class="caption">&#128241; A real after-hours conversation &mdash; answered in seconds, in Korean or English.</p>
+  </div>
+  <script>
+  (function(){
+    function playChat(root){
+      var data = JSON.parse(root.querySelector('script.chat-data').textContent);
+      var body = root.querySelector('.imsg-body');
+      var timers = [];
+      function clearAll(){ timers.forEach(clearTimeout); timers=[]; body.innerHTML=''; }
+      function scroll(){ body.scrollTop = body.scrollHeight; }
+      function addTime(m){ var d=document.createElement('div'); d.className='ts'; d.innerHTML='<b>Today</b> '+m.time; body.appendChild(d); scroll(); }
+      function render(m){ var r=document.createElement('div'); r.className='row '+(m.from==='ai'?'ai':'me'); var b=document.createElement('div'); b.className='bubble '+(m.from==='ai'?'ai':'me'); b.innerHTML=m.text; r.appendChild(b); body.appendChild(r); scroll(); }
+      function run(){
+        clearAll(); var t=300;
+        data.forEach(function(m){
+          if(m.time){ timers.push(setTimeout(function(){ addTime(m); }, t)); t+=500; }
+          if(m.from==='ai'){
+            timers.push(setTimeout(function(){
+              var r=document.createElement('div'); r.className='row ai';
+              r.innerHTML='<div class="bubble ai"><div class="typing"><span></span><span></span><span></span></div></div>';
+              body.appendChild(r); scroll();
+              timers.push(setTimeout(function(){ r.remove(); render(m); }, 1100));
+            }, t));
+            t += 1100 + 700 + Math.min(m.text.length*14, 1400);
+          } else { timers.push(setTimeout(function(){ render(m); }, t)); t += 900; }
+        });
+        timers.push(setTimeout(function(){ var d=document.createElement('div'); d.className='delivered'; d.textContent='Delivered'; body.appendChild(d); scroll(); }, t));
+      }
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) run(); }); }, {threshold:.35});
+      io.observe(root);
+    }
+    document.querySelectorAll('#ai-demo .imsg').forEach(playChat);
+  })();
+  </script>
+</section>
+
+    <!-- ===== Web design pricing callout ===== -->
+    <section id="web-design-offer" style="background:#0e7490;padding:64px 16px;text-align:center;font-family:'Inter','Segoe UI',system-ui,sans-serif;">
+      <div style="max-width:640px;margin:0 auto;">
+        <h2 style="color:#fff;font-size:28px;font-weight:800;margin:0 0 12px;letter-spacing:-.02em;">Want a site like this for your studio? $100 one-time</h2>
+        <p style="color:#cffafe;font-size:17px;line-height:1.6;margin:0 0 24px;">A fast, modern website &mdash; built once, yours to keep. <strong>$100 one-time &mdash; no monthly fees.</strong></p>
+        <a href="tel:9495550138" style="display:inline-block;background:#fff;color:#0e7490;font-weight:700;font-size:16px;text-decoration:none;padding:14px 32px;border-radius:9999px;">Call (949) 555-0138</a>
+      </div>
+    </section>
+
+    <footer id="footer" class="overflow-hidden padding-large pb-0 bg-secondary position-relative">
+      <div class="container">
+        <div class="row justify-content-center text-center">             
+          <div class="col-lg-8 padding-medium pt-0">
+            
+              <div class="image-holder">
+                <span style="font-size:28px;font-weight:800;color:#0e7490;">Zen Flow</span> <span style="font-weight:600;color:#fff;">Yoga</span>
+              </div>
+
+              <p class="light py-5">A welcoming yoga studio for all levels in Newport Beach.<br>
+              1200 Newport Center Dr, Newport Beach, CA 92660<br>
+              Mon&ndash;Fri 6:00am&ndash;9:00pm &middot; Sat&ndash;Sun 7:00am&ndash;5:00pm<br>
+              <a href="tel:9495550138" class="light text-decoration-underline">(949) 555-0138</a> &middot; <a href="mailto:hello@zenflowyoga.com" class="light text-decoration-underline">hello@zenflowyoga.com</a></p>
+
+              <ul class="social-links list-unstyled d-flex justify-content-center">
+                <li class="pe-3">
+                  <a href="#">                          
+                    <svg class="facebook text-primary-500 light" width="25" height="25">
+                      <use xlink:href="#facebook"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="pe-3">
+                  <a href="#">                          
+                    <svg class="twitter text-primary-500 light" width="25" height="25">
+                      <use xlink:href="#twitter"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="pe-3">
+                  <a href="#">                          
+                    <svg class="instagram text-primary-500 light" width="25" height="25">
+                      <use xlink:href="#instagram"></use>
+                    </svg>
+                  </a>
+                </li>
+                <li class="pe-3">
+                  <a href="#">                          
+                    <svg class="skype text-primary-500 light" width="25" height="25">
+                      <use xlink:href="#skype"></use>
+                    </svg>
+                  </a>
+                </li>
+              </ul>         
+           
+              <ul class="menu-list list-unstyled light d-flex justify-content-center pt-4 my-5">
+                <li class="pb-2 pe-3 light"><a href="#about">About.</a>
+                </li>
+                <li class="pb-2 pe-3 light"><a href="#yoga-class">Classes.</a>
+                </li>
+                <li class="pb-2 pe-3 light"><a href="#our-team">Instructors.</a>
+                </li>
+                <li class="pb-2 pe-3 light"><a href="#price">Pricing.</a>
+                </li>
+                <li class="pb-2 pe-3 light"><a href="#testimonials">Reviews.</a>
+                </li>
+                <li class="pb-2 light"><a href="tel:9495550138">Call Us</a>
+                </li>
+              </ul>
+            
+          </div>
+        </div>
+
+          <div class="footer-image position-absolute">
+            <img src="images/footer-image.jpg" alt="yoga" class="footer-image">
+          </div>
+
+        </div>      
+      </footer>
+
+      <div class="footer-bottom">        
+        <div class="copyright bg-light py-3">
+          <p class="text-secondary text-center">&copy;2026 Zen Flow Yoga Studio. Template by <a href="https://templatesjungle.com/">TemplatesJungle.</a> </p>
+        </div>
+      </div>
+
+
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script type="text/javascript" src="aos/aos.js"></script>		
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="js/plugins.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+  </body>
+</html>
